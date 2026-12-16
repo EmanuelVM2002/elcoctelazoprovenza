@@ -581,6 +581,7 @@ body.has-mouse .spot{opacity:1}
 .ev.poster .ev-photo::after{display:none}
 .ev.poster .ev-tag{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(10,6,9,.88)}   /* un desenfoque sobre el afiche alto hace titilar al desplazarse en Android */
 .ev.poster .ev-body{margin-top:0;padding-top:22px}
+.ev.tag-r .ev-tag{left:auto;right:16px}   /* cuando el afiche trae la fecha arriba a la izquierda */
 .ev-note{margin:12px 0 0;max-width:48ch;font-size:15px;line-height:1.5;color:#e8e2ec}
 .ev-thumb.ph{color:var(--rosa2);font-size:20px}
 @media(min-width:860px){
@@ -1293,6 +1294,41 @@ const SEDES_PER = [
 
 // Eventos (pestaña Eventos). Para agregar otro: súmalo aquí con su foto en img/. No hay fecha de vencimiento porque el afiche no la trae.
 const EVENTOS = [{
+  id:'novena-castilla', foto:'evento-novena-castilla', poster:true, hasta:'2026-12-19', sinReserva:true, tagDer:true,   // sinReserva: evento gratis, sin botón de reservar ni teléfono
+  pill:{es:'Sábado 19 de diciembre',en:'Saturday, December 19'}, cta:{es:'Ver el evento',en:'See the event'}, badge:{es:'Gratis',en:'Free'},
+  tag:{es:'Castilla',en:'Castilla'},
+  title:{es:'Novena para Adultos',en:'Novena for Adults'},
+  resumen:{es:'Trae un juguete y te damos natilla y buñuelo. Haz feliz a un niño esta Navidad.',en:'Bring a toy and we give you natilla and buñuelo. Make a child happy this Christmas.'},
+  nota:{es:'Haz feliz a un niño esta Navidad.',en:'Make a child happy this Christmas.'},
+  incluyeTitulo:{es:'Gratis: trae un juguete',en:'Free: bring a toy'},
+  incluye:[
+    {es:'Natilla',en:'Natilla',subEs:'Al traer un juguete',subEn:'When you bring a toy'},
+    {es:'Buñuelo',en:'Buñuelo',subEs:'Al traer un juguete',subEn:'When you bring a toy'},
+    {es:'Música y sorpresas',en:'Music and surprises',subEs:'Para toda la noche',subEn:'All evening long'}
+  ],
+  hora:{es:'Sábado 19 de diciembre · 6:00 P.M.',en:'Saturday, December 19 · 6:00 P.M.'},
+  lugar:{es:'Castilla · Cra. 68 #93-83',en:'Castilla · Cra. 68 #93-83'},
+  musica:{es:'Música, natilla, buñuelo y sorpresas',en:'Music, natilla, buñuelo and surprises'},
+  dir:'Carrera 68 #93-83, Castilla, Medellín, Antioquia, Colombia'
+},{
+  id:'marranada', foto:'evento-marranada', poster:true, hasta:'2026-12-20',
+  pill:{es:'Domingo 20 de diciembre',en:'Sunday, December 20'}, cta:{es:'Ver el evento',en:'See the event'}, badge:{es:'Cupos limitados',en:'Limited spots'},
+  tag:{es:'Provenza',en:'Provenza'},
+  title:{es:'La Marranada de Dayron y Pipe',en:'La Marranada with Dayron & Pipe'},
+  resumen:{es:'Artistas sorpresa y chicharronada en Provenza. Cupos limitados: reserva por WhatsApp.',en:'Surprise artists and a chicharrón feast in Provenza. Limited spots: book on WhatsApp.'},
+  nota:{es:'Organiza Provenza de Corazón. Patrocinan El Coctelazo, Bastardo, Mamma Mia, Kito Montéo y La House.',en:'Hosted by Provenza de Corazón. Sponsored by El Coctelazo, Bastardo, Mamma Mia, Kito Montéo and La House.'},
+  incluyeTitulo:{es:'Lo que te espera',en:'What to expect'},
+  incluye:[
+    {es:'Artistas sorpresa',en:'Surprise artists'},
+    {es:'Chicharronada',en:'Chicharrón feast'}
+  ],
+  hora:{es:'Domingo 20 de diciembre · 7:00 P.M.',en:'Sunday, December 20 · 7:00 P.M.'},
+  lugar:{es:'Provenza · Cra. 35 #8A-11, frente a la cancha Divina Eucaristía',en:'Provenza · Cra. 35 #8A-11, in front of the Divina Eucaristía court'},
+  musica:{es:'Artistas sorpresa',en:'Surprise artists'},
+  dir:'Carrera 35 #8A-11, Provenza, Medellín, Antioquia, Colombia',
+  tel:'573106762606', telTxt:'310 676 2606',
+  waEs:'Hola, quiero reservar cupo para La Marranada de Dayron y Pipe del domingo 20 de diciembre en Provenza.', waEn:'Hi, I’d like to book a spot for La Marranada with Dayron and Pipe on Sunday, December 20 at Provenza.'
+},{
   id:'graduation', foto:'evento-graduation', poster:true, precio:89000, hasta:'2026-11-28',   // hasta: último día; después desaparece solo de Eventos y del banner
   pill:{es:'Sábado 28 de noviembre',en:'Saturday, November 28'}, cta:{es:'Ver el evento',en:'See the event'},
   tag:{es:'Provenza',en:'Provenza'},
@@ -1856,7 +1892,7 @@ function eventoHTML(ev){
   const inc = (ev.incluye||[]).map(i=>`<li>${i.img?`<span class="ev-thumb"><img src="${i.img}" alt="" loading="lazy" decoding="async"></span>`:'<span class="ev-thumb ph" aria-hidden="true">&#10022;</span>'}<span class="ev-it"><b>${esc(en?i.en:i.es)}</b>${(en?i.subEn:i.subEs)?`<small>${esc(en?i.subEn:i.subEs)}</small>`:''}</span></li>`).join('');
   const wa = `https://wa.me/${ev.tel}?text=${encodeURIComponent(en?ev.waEn:ev.waEs)}`;
   const maps = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(ev.dir)}`;
-  return `<article class="ev rv${ev.poster?' poster':''}">
+  return `<article class="ev rv${ev.poster?' poster':''}${ev.tagDer?' tag-r':''}">
     <div class="ev-photo"><img src="img/${ev.foto}.webp" alt="${esc(L(ev.title))}" loading="lazy" decoding="async"><span class="ev-tag">${esc(L(ev.tag))}</span></div>
     <div class="ev-body">
       <div class="ev-main">
@@ -1867,8 +1903,8 @@ function eventoHTML(ev){
       </div>
       <div class="ev-side">
         <ul class="ev-facts"><li>${IC.clock}<span>${esc(L(ev.hora))}</span></li><li>${IC.pin}<span>${esc(L(ev.lugar))}</span></li><li>${IC.music}<span>${esc(L(ev.musica))}</span></li></ul>
-        <div class="ev-act"><a class="btn primary" target="_blank" rel="noopener" href="${wa}">${t('evReserve')}</a><a class="btn ghost" target="_blank" rel="noopener" href="${maps}">${t('sedeHow')}</a></div>
-        <p class="ev-tel">${t('evCall')} ${esc(ev.telTxt)}</p>
+        <div class="ev-act">${ev.sinReserva?'':`<a class="btn primary" target="_blank" rel="noopener" href="${wa}">${t('evReserve')}</a>`}<a class="btn ${ev.sinReserva?'primary':'ghost'}" target="_blank" rel="noopener" href="${maps}">${t('sedeHow')}</a></div>
+        ${ev.sinReserva?'':`<p class="ev-tel">${t('evCall')} ${esc(ev.telTxt)}</p>`}
       </div>
     </div></article>`;
 }
