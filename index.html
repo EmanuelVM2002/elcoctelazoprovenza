@@ -1390,6 +1390,7 @@ const SUBS = [
   S('f-combo','comidas','Combos','Combos','feat'),
   S('f-temp','temporada','De temporada','Seasonal','list'),   // vacía mientras no haya producto de temporada
   S('g-tipos','granizados','Granizado tradicional','Traditional slush','liq',{cols:VL2,after:'formats'}),
+  S('g-volq','granizados','Volqueta','Slush dump truck','list'),
   S('g-adl','granizados','Adiciones de licores','Liquor add-ons','list'),
   S('g-add','granizados','Adiciones de dulces','Candy add-ons','list'),
   S('c-casa','casa','Cócteles de la casa','House cocktails','list'),
@@ -1420,11 +1421,12 @@ const X = (sub,id,name,desc,price,img,extra={}) => ITEMS.push({id,sub,cat:SUB[su
 const L = (sub,id,name,prices,extra={}) => { const n = Array.isArray(name)?name:[name,name]; ITEMS.push({id,sub,cat:SUB[sub].cat,es:n[0],en:n[1],dEs:'',dEn:'',prices,img:null,...extra}); };
 
 // Combos (con la foto de la carta)
-X('f-combo','combo-ceviche',['Combo Ceviche','Ceviche combo'],['Ceviche Fukuoka + granizado tradicional + margarita.','Fukuoka ceviche + traditional slush + margarita.'],79000,null,{photo:'carta-ceviche'});
+X('f-combo','combo-ceviche',['Combo Ceviche','Ceviche combo'],['Ceviche Fukuoka + granizado tradicional + margarita.','Fukuoka ceviche + traditional slush + margarita.'],79000,null,{photo:'carta-ceviche',top:true,optsLbl:'chooseMarg',opts:[['Margarita Himnotic','Himnotic margarita','',''],['Margarita spicy tamarindo','Spicy tamarind margarita','','']]});
 X('f-combo','martes-antojo',['Martes de Antojo','Tuesday Craving'],['2 baos de pulled pork + 2 granizados de Oreo. Solo los martes.','2 pulled pork baos + 2 Oreo slushes. Tuesdays only.'],59000,null,{photo:'martes-antojo',dias:[2],diasTxt:{es:'Solo los martes',en:'Tuesdays only'}});
 X('f-combo','combo-baos',['Combo Baos','Baos combo'],['2 baos de chicharrón crocante + 2 granizados: Milo y Oreo.','2 crispy pork baos + 2 slushes: Milo and Oreo.'],55000,null,{photo:'carta-baos'});
 
-// Granizados: Yarda y 16 oz (la volqueta no tiene precio en la carta)
+// Granizados: Yarda, 16 oz y Volqueta
+X('g-volq','volq',['Volqueta de granizado','Slush dump truck'],null,28000,'volqueta',{top:true});
 L('g-tipos','gt-licor',['Con licor','With liquor'],[25900,24000],{vl:VL2,top:true,ce:'Granizado tradicional con licor',cn:'Traditional slush with liquor'});
 L('g-tipos','gt-crem',['Cremoso','Creamy'],[28900,24000],{vl:VL2,top:true,ce:'Granizado tradicional cremoso',cn:'Traditional creamy slush'});
 L('g-tipos','gt-sin',['Sin licor','Alcohol-free'],[17000,15000],{vl:VL2,top:true,ce:'Granizado tradicional sin licor',cn:'Traditional alcohol-free slush'});
@@ -1434,13 +1436,13 @@ X('g-add','mix3',['Mix de dulces x3','Candy mix x3'],null,4500,null);
 
 // De la casa
 X('c-casa','mst',['Margarita spicy tamarindo','Spicy tamarind margarita'],['Granizado de margarita spicy tamarindo con chamoy y tajín','Spicy tamarind margarita slush with chamoy and Tajín'],29000,'margarita-spicy-tamarindo');
-X('c-casa','mar',['Margarita','Margarita'],['Granizado de margarita con tajín','Margarita slush with Tajín'],29000,'margarita');
+X('c-casa','mar',['Margarita Himnotic','Himnotic margarita'],['Granizado de margarita Himnotic con tajín','Himnotic margarita slush with Tajín'],29000,'margarita');
 X('c-casa','gem',['Las Gemelas del Perreo','The Perreo Twins'],['2 margaritas granizadas: clásica o tamarindo','2 frozen margaritas: classic or tamarind'],35900,'gemelas-del-perreo');
 X('c-casa','blue',['Blue Island','Blue Island'],['Granizado de mora azul, Coronita, Jack Daniel\'s Honey y licor de lychee','Blue raspberry slush, Coronita, Jack Daniel\'s Honey and lychee liqueur'],35000,'blue-island');
-X('c-casa','smir',['Smirnoff Ice','Smirnoff Ice'],['Granizado de fresa, Smirnoff Ice vodka y licor de lychee','Strawberry slush, Smirnoff Ice vodka and lychee liqueur'],35000,'smirnoff-ice');
+X('c-casa','smir',['Cóctel Smirnoff','Smirnoff cocktail'],['Granizado de fresa, Smirnoff Ice vodka y licor de lychee','Strawberry slush, Smirnoff Ice vodka and lychee liqueur'],35000,'smirnoff-ice');
 X('c-share','cant',['Cantarito','Cantarito'],['Media botella de tequila, toronja, limón, gasificante de toronja, chamoy y tajín','Half a bottle of tequila, grapefruit, lime, grapefruit soda, chamoy and Tajín'],149000,'cantarito');
 X('c-share','best',['La Bestia Blanca','The White Beast'],['2 litros de granizado de todos los sabores, chamoy y tajín','2 liters of slush in every flavor, chamoy and Tajín'],69900,'bestia-blanca');
-X('c-share','marl',['Margarita litro','Margarita liter'],['Granizado de margarita','Margarita slush'],65000,'margarita-litro');
+X('c-share','marl',['Margarita Himnotic litro','Himnotic margarita liter'],['Granizado de margarita Himnotic','Himnotic margarita slush'],65000,'margarita-litro');
 X('c-share','mstl',['Margarita spicy tamarindo litro','Spicy tamarind margarita liter'],['Granizado de margarita spicy tamarindo','Spicy tamarind margarita slush'],65000,'margarita-spicy-tamarindo-litro');
 X('c-clas','mule',['Moscow Mule','Moscow Mule'],['Vodka, sirope de jengibre, limón y ginger beer','Vodka, ginger syrup, lime and ginger beer'],39900,null);
 X('c-clas','moj',['Mojito','Mojito'],['Ron blanco, hierbabuena, limón, sirope y soda','White rum, mint, lime, syrup and soda'],39900,null);
@@ -1485,10 +1487,11 @@ L('l-otr','jag','Jägermeister',[19000,139000,199000]);
 ].forEach(([id,es,en,p]) => X('mi-1',id,[es,en],null,p,null));
 X('mi-1','m-cereza',['Michelado de cereza','Cherry michelada'],null,9000,'michelada-cereza');
 X('mi-1','m-maracumango',['Michelado de maracumango','Maracumango michelada'],null,9000,'michelada-maracumango');
+X('mi-1','m-mango',['Michelado de mango','Mango michelada'],null,9000,null);
 
 // Comidas: cada proteína lleva sus ingredientes (los de perritos y hamburguesas son distintos)
-const PROT = [['Camarón apanado','Breaded shrimp'],['Camarón cevichado','Ceviche shrimp'],['Pollo crocante','Crispy chicken'],['Palmito apanado','Breaded palmito'],['Chicharrón acevichado','Ceviche-style pork'],['Tocino ahumado','Smoked bacon']];
-const PROT_DESC = ['Elige 1 proteína: camarón apanado, camarón cevichado, pollo crocante, palmito apanado, chicharrón acevichado o tocino ahumado.','Choose 1 protein: breaded shrimp, ceviche shrimp, crispy chicken, breaded palmito, ceviche-style pork or smoked bacon.'];
+const PROT = [['Camarón apanado','Breaded shrimp'],['Camarón acevichado','Ceviche shrimp'],['Pollo crocante','Crispy chicken'],['Palmito apanado','Breaded palmito'],['Chicharrón acevichado','Ceviche-style pork'],['Tocino ahumado','Smoked bacon']];
+const PROT_DESC = ['Elige 1 proteína: camarón apanado, camarón acevichado, pollo crocante, palmito apanado, chicharrón acevichado o tocino ahumado.','Choose 1 protein: breaded shrimp, ceviche shrimp, crispy chicken, breaded palmito, ceviche-style pork or smoked bacon.'];
 const PERRO_ING = [
   ['Tocineta, queso mozzarella, guacamole, coco caramelizado, salsa chipotle, teriyaki y chili-miel.','Bacon, mozzarella, guacamole, caramelized coconut, chipotle sauce, teriyaki and chili-honey.'],
   ['Tocineta, queso mozzarella, guacamole, puerro crocante, salsa acevichada, teriyaki y chipotle.','Bacon, mozzarella, guacamole, crispy leek, ceviche sauce, teriyaki and chipotle.'],
@@ -1511,8 +1514,9 @@ X('f-rap','ham',['Hamburguesas','Burgers'],PROT_DESC,13000,'hamburguesas',{opts:
 X('f-cev','fuku',['Ceviche Fukuoka','Fukuoka ceviche'],['Chicharrón crocante con cebolla morada, mango, aguacate, maíz tierno, cilantro y tomate cherry. Bañado en salsa pique y acevichada, con ajonjolí negro y crocante japonés.','Crispy pork with red onion, mango, avocado, sweet corn, cilantro and cherry tomato. Covered in chili and ceviche sauce, with black sesame and Japanese crunch.'],39000,'ceviche-fukuoka');
 X('f-ent','palm',['Palmito apanado','Breaded palmito'],['Palmito apanado en queso parmesano, relleno de queso crema, bañado en salsa teriyaki y blanca de la casa, coronado con cebolla puerro crocante caramelizada.','Parmesan-breaded palmito filled with cream cheese, covered in teriyaki and house white sauce, topped with caramelized crispy leek.'],25000,'palmito');
 const BAO = ['Queso crema, cebolla dulce, salsa pique y teriyaki de la casa. Terminado con coco crocante caramelizado y brotes.','Cream cheese, sweet onion, house chili sauce and teriyaki. Finished with caramelized crispy coconut and sprouts.'];
+const BAO_CAM = ['Queso crema, pepino dulce, repollo morado, cebolla dulce y aguacate. Bañado en salsa teriyaki, chili-miel y rocoto. Terminado con coco crocante y brotes.','Cream cheese, sweet cucumber, red cabbage, sweet onion and avocado. Covered in teriyaki, chili-honey and rocoto sauce. Finished with crispy coconut and sprouts.'];
 X('f-bao','bao1',['Chicharrón crocante','Crispy pork'],BAO,27000,'baos',{unit:'x2',ce:'Baos x2 · Chicharrón crocante',cn:'Baos x2 · Crispy pork'});
-X('f-bao','bao3',['Camarón apanado','Breaded shrimp'],BAO,27000,'baos',{unit:'x2',ce:'Baos x2 · Camarón apanado',cn:'Baos x2 · Breaded shrimp'});
+X('f-bao','bao3',['Camarón apanado','Breaded shrimp'],BAO_CAM,27000,'baos',{unit:'x2',ce:'Baos x2 · Camarón apanado',cn:'Baos x2 · Breaded shrimp'});
 
 const BY_ID = Object.fromEntries(ITEMS.map(i => [i.id,i]));
 
@@ -1551,7 +1555,7 @@ const UI = {
     gateTitle:'¿Cómo quieres pedir?',gateMesa:'Tomar el pedido en la mesa',gateMesaS:'Escanea el QR de tu mesa y manda tu pedido a la barra.',gateMesaOk:n=>`Mesa ${n} lista · toca para pedir`,gateVer:'Ver la carta',gateVerS:'Mira los productos. Si algo te gusta lo agregas y eliges cómo pedir.',
     callBtn:'Llamar al mesero',callWait:'Mesero avisado · ya va',callOk:'Listo, avisamos al mesero',callErr:'No pudimos avisar. Intenta de nuevo.',mesaBad:'Esa mesa ya no es válida. Escanea el QR de tu mesa otra vez.',
     mesaLbl:'Mesa',mesaScan:'Escanear mesa',mesaSet:n=>`Mesa ${n} lista ✓`,mesaOk:n=>`Pedido para la <b>mesa ${n}</b>`,mesaNo:'Para enviar tu pedido necesitamos saber tu mesa.',mesaChange:'Cambiar mesa',mesaScanBtn:'Escanear el QR de mi mesa',
-    chooseProt:'Elige tu proteína',surpriseToast:'Hoy te toca',greet:'Pedido en mesa · Coctelazo & Perritos Gourmet',noteApprox:'Valores en pesos colombianos.',
+    chooseProt:'Elige tu proteína',chooseMarg:'Elige tu margarita',surpriseToast:'Hoy te toca',greet:'Pedido en mesa · Coctelazo & Perritos Gourmet',noteApprox:'Valores en pesos colombianos.',
     results:(n,q)=>`${n} resultado${n===1?'':'s'} para «${q}»`,noRes:'Nada por aquí',noResSub:'Prueba con otra palabra: margarita, mango, ceviche…',
     tip:'Elige 3 toppings a tu gusto',topsLabel:'Sabor y toppings del granizado',topsPh:'Sabor y toppings (opcional)',
     yarda:'Yarda',yardaS:'16 onzas',oz16:'16 onzas',volqueta:'Volqueta de granizado',askWaiter:'Pregúntale a tu mesero',
@@ -1579,7 +1583,7 @@ const UI = {
     gateTitle:'How would you like to order?',gateMesa:'Order at my table',gateMesaS:'Scan your table’s QR and send your order to the bar.',gateMesaOk:n=>`Table ${n} ready · tap to order`,gateVer:'See the menu',gateVerS:'Browse the products. If you like something, add it and choose how to order.',
     callBtn:'Call the waiter',callWait:'Waiter notified · on the way',callOk:'Done, we notified the waiter',callErr:'We couldn’t notify. Try again.',mesaBad:'That table is no longer valid. Scan your table’s QR again.',
     mesaLbl:'Table',mesaScan:'Scan table',mesaSet:n=>`Table ${n} ready ✓`,mesaOk:n=>`Order for <b>table ${n}</b>`,mesaNo:'To send your order we need to know your table.',mesaChange:'Change table',mesaScanBtn:'Scan my table’s QR',
-    chooseProt:'Choose your protein',surpriseToast:'Tonight it’s',greet:'Table order · Coctelazo & Perritos Gourmet',noteApprox:'Prices in Colombian pesos.',
+    chooseProt:'Choose your protein',chooseMarg:'Choose your margarita',surpriseToast:'Tonight it’s',greet:'Table order · Coctelazo & Perritos Gourmet',noteApprox:'Prices in Colombian pesos.',
     results:(n,q)=>`${n} result${n===1?'':'s'} for “${q}”`,noRes:'Nothing here',noResSub:'Try another word: margarita, mango, ceviche…',
     tip:'Choose 3 toppings of your liking',topsLabel:'Slush flavor and toppings',topsPh:'Flavor and toppings (optional)',
     yarda:'Yard',yardaS:'16 oz',oz16:'16 oz',volqueta:'Slush dump truck',askWaiter:'Ask your server',
@@ -1628,14 +1632,14 @@ function itemHTML(it, pic=''){
   const until = it.hasta ? `<em class="until">${t('untilDay')(fechaCorta(it.hasta))}</em>` : it.dias ? `<em class="until">${esc(state.lang==='en'?it.diasTxt.en:it.diasTxt.es)}</em>` : '';
   return `<article class="it rv${box?' has-pic':''}" data-act="open" data-id="${it.id}" tabindex="0" role="button" aria-label="${esc(nm(it))}">${box}
     <div class="it-txt"><h3>${esc(nm(it))}</h3>${until}${ds(it)?`<p>${esc(ds(it))}</p>`:''}</div>
-    <div class="it-end"><span class="price">${price}</span><button class="add" type="button" data-act="${act}" data-id="${it.id}" aria-label="${esc(it.opts?t('chooseProt'):t('add'))}: ${esc(nm(it))}">${ICON.plus}</button></div></article>`;
+    <div class="it-end"><span class="price">${price}</span><button class="add" type="button" data-act="${act}" data-id="${it.id}" aria-label="${esc(it.opts?t(it.optsLbl||'chooseProt'):t('add'))}: ${esc(nm(it))}">${ICON.plus}</button></div></article>`;
 }
 
 function featHTML(it){
   return `<article class="feat rv" data-act="open" data-id="${it.id}" tabindex="0" role="button" aria-label="${esc(nm(it))}">
     <img class="feat-img" src="img/${it.photo}.webp" alt="" loading="lazy" decoding="async">
     <div class="feat-body"><span class="feat-tag">${it.dias ? esc(state.lang==='en'?it.diasTxt.en:it.diasTxt.es) : t('comboTag')}</span><h3>${esc(nm(it))}</h3><p>${esc(ds(it))}</p>
-      <div class="feat-foot"><span class="price">${money(it.price)}</span><button class="add" type="button"${disponibleHoy(it)?'':' disabled'} data-act="add" data-id="${it.id}" aria-label="${esc(t('add'))}: ${esc(nm(it))}">${ICON.plus}</button></div></div></article>`;
+      <div class="feat-foot"><span class="price">${money(it.price)}</span><button class="add" type="button"${disponibleHoy(it)?'':' disabled'} data-act="${it.opts?'open':'add'}" data-id="${it.id}" aria-label="${esc(t('add'))}: ${esc(nm(it))}">${ICON.plus}</button></div></div></article>`;
 }
 
 function liqHTML(it){
@@ -1652,7 +1656,7 @@ function formatsHTML(){
   return `<div class="formats rv">
       <figure class="f-yarda"><img src="img/yarda.webp" alt="" loading="lazy" decoding="async"><figcaption>${t('yarda')}<small>${t('yardaS')}</small></figcaption></figure>
       <figure class="f-vaso"><img src="img/vaso-16.webp" alt="" loading="lazy" decoding="async"><figcaption>${t('oz16')}</figcaption></figure>
-      <figure class="f-volq"><img src="img/volqueta.webp" alt="" loading="lazy" decoding="async"><figcaption>${t('volqueta')}<small>${t('askWaiter')}</small></figcaption></figure>
+      <figure class="f-volq"><img src="img/volqueta.webp" alt="" loading="lazy" decoding="async"><figcaption>${t('volqueta')}<small>${money(BY_ID.volq.price)}</small></figcaption></figure>
     </div>
     <div class="tops rv"><span class="tops-tag">${t('tip')}</span><input id="gTop" type="text" maxlength="60" autocomplete="off" placeholder="${esc(t('topsPh'))}" value="${esc(state.gtop)}" aria-label="${esc(t('topsLabel'))}"></div>`;
 }
@@ -1988,6 +1992,8 @@ function addItem(id, qty=1, optIdx=null){
   if (!disponibleHoy(it)){ toast(`${nm(it)} · ${state.lang==='en'?it.diasTxt.en:it.diasTxt.es}`); return; }
   let variant = null;
   if (it.opts && optIdx!=null) variant = {es:it.opts[optIdx][0],en:it.opts[optIdx][1]};
+  const tp = it.top ? state.gtop.trim() : '';   // sabor y toppings del granizado (volqueta y combo)
+  if (tp) variant = variant ? {es:variant.es+' · '+tp,en:variant.en+' · '+tp} : {es:tp,en:tp};
   addLine({id, name:{es:it.ce||it.es,en:it.cn||it.en}, variant, price:it.price, qty});
 }
 function addLiq(id, vi){
@@ -2498,7 +2504,7 @@ function openModal(id, {keep=false}={}){
   $('#mTitle').textContent = nm(it);
   const pr = it.prices ? null : it.price;
   $('#mPrice').textContent = pr!=null ? money(pr)+(it.unit?' '+it.unit:'') : '';
-  const showDesc = !!ds(it) && !it.opts;   // con proteínas se muestran los ingredientes de la elegida
+  const showDesc = !!ds(it) && (!it.opts || !!it.optsLbl);   // con proteínas se muestran los ingredientes de la elegida
   $('#mDesc').textContent = showDesc ? ds(it) : '';
   $('#mDesc').style.display = showDesc ? '' : 'none';
   const pic = $('#mPic');
@@ -2511,8 +2517,12 @@ function openModal(id, {keep=false}={}){
   const opts = $('#mOpts');
   if (it.opts){
     opts.hidden=false;
-    opts.innerHTML = `<div class="lbl">${t('chooseProt')}</div><div class="chips" role="radiogroup">${it.opts.map((o,i)=>`<button class="chip${i===mOpt?' on':''}" type="button" role="radio" aria-checked="${i===mOpt}" data-act="opt" data-i="${i}">${esc(o[state.lang==='en'?1:0])}</button>`).join('')}</div><p class="odesc" id="oDesc">${esc(it.opts[mOpt][state.lang==='en'?3:2])}</p>`;
+    opts.innerHTML = `<div class="lbl">${t(it.optsLbl||'chooseProt')}</div><div class="chips" role="radiogroup">${it.opts.map((o,i)=>`<button class="chip${i===mOpt?' on':''}" type="button" role="radio" aria-checked="${i===mOpt}" data-act="opt" data-i="${i}">${esc(o[state.lang==='en'?1:0])}</button>`).join('')}</div><p class="odesc" id="oDesc">${esc(it.opts[mOpt][state.lang==='en'?3:2])}</p>`;
   } else { opts.hidden=true; opts.innerHTML=''; }
+  if (it.top){   // sabor y toppings del granizado, también desde la ficha
+    opts.hidden=false;
+    opts.insertAdjacentHTML('beforeend', `<div class="tops"><span class="tops-tag">${t('tip')}</span><input id="mTop" type="text" maxlength="60" autocomplete="off" placeholder="${esc(t('topsPh'))}" value="${esc(state.gtop)}" aria-label="${esc(t('topsLabel'))}"></div>`);
+  }
   $('#qVal').textContent = mQty;
   $('#mAdd').style.display = it.prices ? 'none' : '';
   $('#mAdd').disabled = !disponibleHoy(it);
@@ -2580,7 +2590,11 @@ document.addEventListener('click', e=>{
 });
 function flash(btn){ btn.classList.add('done'); setTimeout(()=>btn.classList.remove('done'),700); }
 /* sabor y toppings del granizado: se recuerdan aunque se cambie de sección o de idioma */
-document.addEventListener('input', e=>{ if (e.target.id==='gTop') state.gtop = e.target.value; });
+document.addEventListener('input', e=>{
+  if (e.target.id!=='gTop' && e.target.id!=='mTop') return;
+  state.gtop = e.target.value;
+  const g = $('#gTop'); if (g && g!==e.target) g.value = state.gtop;
+});
 /* lo que el cliente elige dentro de un plan (proteína o tipo de bao): se recuerda y el precio se recalcula */
 document.addEventListener('change', e=>{
   const s = e.target.closest('[data-act=plsel]'); if (!s) return;
