@@ -876,21 +876,119 @@ body.mode-dom .dtable{display:none}
 .glang button[aria-pressed="true"]{color:var(--hueso)}
 .glang button[aria-pressed="true"]::after{content:"";position:absolute;left:8px;right:8px;bottom:2px;height:2px;background:var(--rosa)}
 .gate-age{margin:16px 6px 0;font-size:11px;color:var(--gris)}
-.adm-panel form{display:grid;gap:10px}
-.adm-panel input[type=text],.adm-panel input[type=password]{width:100%;height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--ln);background:var(--pane);color:var(--hueso);font:inherit;font-size:16px}
+.adm-logo{display:block;width:170px;height:auto;margin:6px auto 14px}
+#admLogin h3{margin:0;text-align:center;font-size:30px}
+.adm-lede{margin:6px 0 18px;text-align:center;font-size:14px;color:var(--gris)}
+.adm-panel form{display:grid;gap:8px}
+.adm-panel form>label[for]{font-size:13px;font-weight:600;color:var(--gris)}
+.adm-panel input[type=text],.adm-panel input[type=password]{width:100%;height:54px;padding:0 16px;border-radius:14px;border:1px solid var(--ln);background:var(--pane);color:var(--hueso);font:inherit;font-size:17px}
 .adm-panel input:focus{outline:0;border-color:var(--rosa)}
-.adm-err{margin:0;min-height:18px;font-size:12.5px;color:#ff9fb8}
-.adm-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--ln)}
-.adm-row b{display:block;font-family:var(--fd);font-weight:700;font-size:20px;letter-spacing:-.01em}
-.adm-row small{color:var(--gris);font-size:12px}
-.adm-row .btn{height:42px;padding:0 18px;font-size:16px}
-.adm-empty{padding:26px 0;text-align:center;color:var(--gris);font-size:13px}
-.adm-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;font-size:12.5px;color:var(--gris)}
-.adm-sound{display:inline-flex;align-items:center;gap:8px}
-#admCount,#admMCount{color:var(--rosa2)}
-.adm-sub{margin:22px 0 0;font-family:var(--fd);font-weight:800;font-size:20px;letter-spacing:-.02em}
-.adm-help{margin:4px 0 4px;font-size:12.5px;color:var(--gris)}
-.btn.warn{background:var(--rosa);border-color:var(--rosa);color:#fff}
+.adm-ver{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--gris)}
+.adm-err{margin:0;min-height:18px;font-size:13px;color:#ff9fb8}
+#admGo{height:54px;font-size:18px}
+
+/* panel a pantalla completa */
+.adm.dash{padding:0;background:#0b090b}
+.adm.dash .adm-panel{width:100%;height:100%;padding:0;border:0;border-radius:0;background:radial-gradient(60% 45% at 12% 0%,rgba(232,25,95,.13),transparent 70%),#0b090b}
+.adm.dash .scan-x{display:none}
+#admMain{max-width:1480px;margin:0 auto;padding:0 28px 120px}
+.adm-head{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:18px;margin:0 -28px 20px;padding:14px 28px;background:rgba(11,9,11,.97);border-bottom:1px solid var(--ln)}
+.adm-head>img{width:96px;height:auto;flex:none}
+.adm-title{margin-right:auto}
+.adm-head h3{margin:0;font-size:28px}
+.adm-net{display:inline-flex;align-items:center;gap:7px;margin-top:4px;font-size:14px;color:var(--gris)}
+.adm-net i{width:10px;height:10px;border-radius:50%;background:var(--gris)}
+.adm-net.on i{background:var(--verde)}
+.adm-net.off{color:#ffb86b}
+.adm-net.off i{background:#ffb86b}
+.adm-tools{display:flex;gap:10px}
+.adm-tool{display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--ln);background:var(--pane);color:var(--hueso);font-size:14.5px;font-weight:600}
+.adm-tool:hover{border-color:var(--rosa)}
+.adm-tool svg{width:19px;height:19px;flex:none}
+.adm-tool .off{display:none}
+.adm-tool[aria-pressed="false"] .on{display:none}
+.adm-tool[aria-pressed="false"] .off{display:inline}
+.adm-tool[aria-pressed="false"]{color:var(--gris)}
+.adm-off{margin:0 0 18px;padding:14px 18px;border-radius:14px;border:1px solid #ffb86b;background:rgba(255,184,107,.13);color:#ffd9a8;font-size:15px}
+.adm-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}
+.adm-st{display:flex;align-items:baseline;gap:14px;padding:12px 22px;border-radius:20px;border:1px solid var(--ln);background:var(--pane)}
+.adm-st b{font-family:var(--fd);font-weight:800;font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
+.adm-st span{font-size:17px;color:var(--gris)}
+.adm-st.call b{color:var(--rosa2)}
+.adm-st.busy b{color:var(--verde)}
+.calling .adm-st.call{border-color:var(--rosa);background:rgba(232,25,95,.2)}
+.calling .adm-st.call span{color:var(--hueso)}
+.adm-cols{display:grid;grid-template-columns:minmax(310px,370px) 1fr;gap:20px;align-items:start}
+.adm-box{padding:20px;border-radius:22px;border:1px solid var(--ln);background:rgba(255,255,255,.025)}
+.adm-box h4{margin:0;font-family:var(--fd);font-weight:800;font-size:23px;letter-spacing:-.01em}
+.adm-help{margin:4px 0 14px;font-size:14px;color:var(--gris)}
+#admCount{color:var(--rosa2)}
+#admList{display:grid;gap:12px;margin-top:14px}
+.adm-call{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:12px;border-radius:18px;border:1px solid var(--rosa);background:rgba(232,25,95,.13)}
+.adm-call.late{border-color:#ffb86b;background:rgba(255,184,107,.14)}
+.adm-num{display:grid;place-items:center;width:56px;height:56px;border-radius:15px;background:var(--rosa);color:#fff;font-family:var(--fd);font-weight:800;font-size:28px}
+.adm-call-t{white-space:nowrap}
+.late .adm-num{background:#ffb86b;color:var(--tinta)}
+.adm-call-t b{display:block;font-family:var(--fd);font-weight:700;font-size:21px;line-height:1.1}
+.adm-call-t small{display:block;margin-top:3px;font-size:14px;color:var(--hueso)}
+.adm-call-t em{display:block;font-style:normal;font-size:12.5px;color:var(--gris)}
+.adm-ok{height:52px;padding:0 15px;white-space:nowrap;border-radius:999px;border:0;background:var(--verde);color:#06241a;font-size:16px;font-weight:700}
+.adm-ok:hover{filter:brightness(1.1)}
+.adm-empty{display:grid;justify-items:center;gap:4px;padding:40px 12px;text-align:center;color:var(--gris);font-size:14px}
+.adm-empty svg{width:52px;height:52px;margin-bottom:8px;color:var(--verde)}
+.adm-empty b{font-family:var(--fd);font-size:20px;color:var(--hueso)}
+#admMesas{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:9px}
+.adm-tile{display:grid;align-content:center;justify-items:center;gap:2px;min-height:80px;padding:6px 3px;border-radius:16px;border:1px solid var(--ln);background:var(--pane);color:var(--hueso);transition:transform .12s,border-color .2s}
+.adm-tile:hover{border-color:var(--hueso)}
+.adm-tile:active{transform:scale(.97)}
+.adm-tile b{font-family:var(--fd);font-weight:800;font-size:28px;line-height:1;font-variant-numeric:tabular-nums}
+.adm-tile small{font-size:11.5px;text-align:center;line-height:1.25}
+.adm-tile small i{font-style:normal;display:block;font-weight:700}
+.adm-tile.free{color:#7d777f;background:transparent}
+.adm-tile.busy{border-color:var(--verde);background:rgba(54,201,141,.15)}
+.adm-tile.busy small{color:#9be8c6}
+.adm-tile.call{border-color:var(--rosa2);background:var(--rosa);color:#fff;animation:admRing 1.1s ease-in-out infinite alternate}
+.adm-tile.sel{outline:3px solid var(--hueso);outline-offset:2px}
+@keyframes admRing{from{box-shadow:0 0 0 0 rgba(255,79,143,.0)}to{box-shadow:0 0 0 6px rgba(255,79,143,.35)}}
+.adm-detail{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:18px;width:min(760px,calc(100% - 28px));padding:16px 18px;border-radius:22px;border:1px solid var(--hueso);background:#17131a;box-shadow:0 20px 60px -10px rgba(0,0,0,.9)}
+.adm-detail[hidden]{display:none}
+.adm-d-t{margin-right:auto}
+.adm-d-t b{display:block;font-family:var(--fd);font-weight:800;font-size:25px;line-height:1.1}
+.adm-d-t small{display:block;margin-top:2px;font-size:13.5px;color:var(--gris)}
+.adm-d-a{display:flex;align-items:center;gap:10px}
+.adm-rel{height:52px;padding:0 20px;border-radius:999px;border:1px solid var(--rosa);background:transparent;color:var(--hueso);font-size:16px;font-weight:700}
+.adm-rel.sure{background:var(--rosa);color:#fff}
+.adm-x{width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);background:none;color:var(--hueso);font-size:22px;line-height:1}
+.adm.dash.show~.toast{top:92px;bottom:auto}
+@media (min-width:901px){
+  .adm-cols>.adm-box:first-child{position:sticky;top:104px;max-height:calc(100vh - 122px);overflow:auto}
+}
+@media (max-width:900px){
+  .adm-cols{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  #admMain{padding:0 12px 190px}
+  .adm-head{flex-wrap:wrap;gap:10px;margin:0 -12px 12px;padding:10px 12px}
+  .adm-head>img{width:64px}
+  .adm-head h3{font-size:21px}
+  .adm-tools{width:100%;gap:8px}
+  .adm-tool{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:3px;height:52px;padding:0 4px;border-radius:14px;font-size:11.5px;line-height:1.1;text-align:center}
+  .adm-stats{gap:8px;margin-bottom:12px}
+  .adm-st{display:grid;justify-items:center;gap:2px;padding:12px 4px}
+  .adm-st b{font-size:36px}
+  .adm-st span{font-size:13px}
+  .adm-box{padding:14px}
+  .adm-call{grid-template-columns:auto 1fr}
+  .adm-call .adm-ok{grid-column:1/-1}
+  #admMesas{grid-template-columns:repeat(5,1fr);gap:7px}
+  .adm-tile{min-height:66px;border-radius:13px;padding:4px 2px}
+  .adm-tile b{font-size:23px}
+  .adm-tile small{font-size:10px}
+  .adm-tile small i{display:none}
+  .adm-detail{flex-direction:column;align-items:stretch;gap:12px;bottom:10px}
+  .adm-d-a>.adm-ok,.adm-d-a>.adm-rel{flex:1;padding:0 8px;font-size:14.5px}
+  .adm-x{position:absolute;top:10px;right:10px}
+}
 
 /* ---------- BOTONES FLOTANTES ---------- */
 .callbtn,.admfab{
@@ -1169,29 +1267,61 @@ body.mode-dom .dtable{display:none}
   </div>
 </div>
 
-<!-- ACCESO BARRA: inicio de sesión y llamados de mesa -->
+<!-- ACCESO BARRA: inicio de sesión y panel de mesas -->
 <div class="adm" id="adm" role="dialog" aria-modal="true" aria-labelledby="admT" aria-hidden="true">
   <div class="adm-panel">
     <button class="scan-x" id="admClose" type="button" aria-label="Cerrar">×</button>
     <div id="admLogin">
-      <h3 id="admT">Acceso barra</h3>
+      <img class="adm-logo" src="img/logo-by-perritos.webp" alt="" width="749" height="425">
+      <h3 id="admT">Panel de la barra</h3>
+      <p class="adm-lede">Solo para el personal del local.</p>
       <form id="admForm" autocomplete="on">
-        <input id="admUser" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Usuario" required>
-        <input id="admPass" type="password" autocomplete="current-password" placeholder="Contraseña" required>
+        <label for="admUser">Usuario</label>
+        <input id="admUser" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        <label for="admPass">Contraseña</label>
+        <input id="admPass" type="password" autocomplete="current-password" required>
+        <label class="adm-ver"><input type="checkbox" id="admVer"> Mostrar contraseña</label>
         <p class="adm-err" id="admErr" role="alert"></p>
         <button class="btn primary" id="admGo" type="submit">Entrar</button>
       </form>
     </div>
     <div id="admMain" hidden>
-      <h3>Llamados de mesa <span id="admCount"></span></h3>
-      <div id="admList"></div>
-      <h4 class="adm-sub">Mesas con dispositivo <span id="admMCount"></span></h4>
-      <p class="adm-help">Cada mesa solo se puede usar desde un celular. Libérala si el cliente se fue o si otro celular la necesita.</p>
-      <div id="admMesas"></div>
-      <div class="adm-foot">
-        <label class="adm-sound"><input type="checkbox" id="admSound" checked> Sonido al llegar un llamado</label>
-        <button class="linkbtn" id="admOut" type="button">Cerrar sesión</button>
+      <header class="adm-head">
+        <img src="img/logo-by-perritos.webp" alt="" width="749" height="425">
+        <div class="adm-title"><h3>Panel de la barra</h3><span class="adm-net" id="admNet"><i></i><span id="admNetT">Conectando…</span> · <span id="admClock"></span></span></div>
+        <div class="adm-tools">
+          <button class="adm-tool" id="admSnd" type="button" aria-pressed="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="off" d="m22 9-6 6M16 9l6 6"/></svg>
+            <span id="admSndT">Activar sonido</span>
+          </button>
+          <button class="adm-tool" id="admBack" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>
+            <span>Ver la carta</span>
+          </button>
+          <button class="adm-tool" id="admOut" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+            <span>Cerrar sesión</span>
+          </button>
+        </div>
+      </header>
+      <p class="adm-off" id="admOff" role="alert" hidden><b>Sin conexión con el servidor.</b> Los llamados nuevos no están llegando: pasen por las mesas. Los pedidos siguen llegando por WhatsApp.</p>
+      <div class="adm-stats" id="admStat">
+        <div class="adm-st call"><b id="admStCall">–</b><span>Llamando</span></div>
+        <div class="adm-st busy"><b id="admStBusy">–</b><span>Ocupadas</span></div>
+        <div class="adm-st free"><b id="admStFree">–</b><span>Libres</span></div>
       </div>
+      <div class="adm-cols">
+        <section class="adm-box" aria-labelledby="admH1">
+          <h4 id="admH1">Llamados <span id="admCount"></span></h4>
+          <div id="admList"></div>
+        </section>
+        <section class="adm-box" aria-labelledby="admH2">
+          <h4 id="admH2">Mesas</h4>
+          <p class="adm-help">Toca una mesa para ver quién la usa o liberarla.</p>
+          <div id="admMesas"></div>
+        </section>
+      </div>
+      <div class="adm-detail" id="admDetail" role="region" aria-label="Detalle de la mesa" hidden></div>
     </div>
   </div>
 </div>
@@ -1243,6 +1373,7 @@ const MAX_KM = null;      // radio máximo (km en línea recta) desde el punto d
 
 // Esta carta es solo para servicio en mesa (no hay domicilios en Provenza).
 // Cada QR de mesa es un enlace …/?m=3&k=LLAVE; la llave la firma el servidor (QR_SECRET), por eso no se puede inventar una mesa.
+const TOTAL_MESAS = 40;              // mesas con QR: las que muestra el panel de la barra
 const MESA_TTL = 5*60*60*1000;   // la mesa escaneada se recuerda 5 horas en el celular
 
 /* =========================================================
@@ -1554,6 +1685,7 @@ const UI = {
     legPolicy:'Política de privacidad y tratamiento de datos personales',legDrawer:'Al enviar tu pedido autorizas el tratamiento de tus datos según nuestra <a href="politica-datos.html" target="_blank" rel="noopener">política de privacidad y de datos personales</a>. Licor solo para mayores de 18 años.',
     gateTitle:'¿Cómo quieres pedir?',gateMesa:'Tomar el pedido en la mesa',gateMesaS:'Escanea el QR de tu mesa y manda tu pedido a la barra.',gateMesaOk:n=>`Mesa ${n} lista · toca para pedir`,gateVer:'Ver la carta',gateVerS:'Mira los productos. Si algo te gusta lo agregas y eliges cómo pedir.',
     callBtn:'Llamar al mesero',callWait:'Mesero avisado · ya va',callOk:'Listo, avisamos al mesero',callErr:'No pudimos avisar. Intenta de nuevo.',mesaBad:'Esa mesa ya no es válida. Escanea el QR de tu mesa otra vez.',
+    sinVer:'(sin verificar)',mesaSinV:n=>`Mesa ${n} sin verificar: puedes enviar tu pedido y el mesero la confirma.`,
     mesaLbl:'Mesa',mesaScan:'Escanear mesa',mesaSet:n=>`Mesa ${n} lista ✓`,mesaOk:n=>`Pedido para la <b>mesa ${n}</b>`,mesaNo:'Para enviar tu pedido necesitamos saber tu mesa.',mesaChange:'Cambiar mesa',mesaScanBtn:'Escanear el QR de mi mesa',
     chooseProt:'Elige tu proteína',chooseMarg:'Elige tu margarita',surpriseToast:'Hoy te toca',greet:'Pedido en mesa · Coctelazo & Perritos Gourmet',noteApprox:'Valores en pesos colombianos.',
     results:(n,q)=>`${n} resultado${n===1?'':'s'} para «${q}»`,noRes:'Nada por aquí',noResSub:'Prueba con otra palabra: margarita, mango, ceviche…',
@@ -1582,6 +1714,7 @@ const UI = {
     legPolicy:'Privacy and personal data processing policy (Spanish)',legDrawer:'By sending your order you authorize the processing of your data under our <a href="politica-datos.html" target="_blank" rel="noopener">privacy and personal data policy</a> (Spanish). Alcohol is sold only to adults (18+).',
     gateTitle:'How would you like to order?',gateMesa:'Order at my table',gateMesaS:'Scan your table’s QR and send your order to the bar.',gateMesaOk:n=>`Table ${n} ready · tap to order`,gateVer:'See the menu',gateVerS:'Browse the products. If you like something, add it and choose how to order.',
     callBtn:'Call the waiter',callWait:'Waiter notified · on the way',callOk:'Done, we notified the waiter',callErr:'We couldn’t notify. Try again.',mesaBad:'That table is no longer valid. Scan your table’s QR again.',
+    sinVer:'(unverified)',mesaSinV:n=>`Table ${n} unverified: you can send your order and the waiter will confirm it.`,
     mesaLbl:'Table',mesaScan:'Scan table',mesaSet:n=>`Table ${n} ready ✓`,mesaOk:n=>`Order for <b>table ${n}</b>`,mesaNo:'To send your order we need to know your table.',mesaChange:'Change table',mesaScanBtn:'Scan my table’s QR',
     chooseProt:'Choose your protein',chooseMarg:'Choose your margarita',surpriseToast:'Tonight it’s',greet:'Table order · Coctelazo & Perritos Gourmet',noteApprox:'Prices in Colombian pesos.',
     results:(n,q)=>`${n} result${n===1?'':'s'} for “${q}”`,noRes:'Nothing here',noResSub:'Try another word: margarita, mango, ceviche…',
@@ -2061,20 +2194,21 @@ const DEV = (() => {
 // El servidor dice si la llave es de esa mesa y si este dispositivo puede usarla: true / false / 'busy' (la tiene otro dispositivo) / null (sin conexión)
 async function verifyMesa(m,k){
   try{
-    const r = await fetch(`/api/mesa?m=${encodeURIComponent(m)}&k=${encodeURIComponent(k)}&d=${DEV}`, {cache:'no-store'});
+    const r = await fetch(`/api/mesa?m=${encodeURIComponent(m)}&k=${encodeURIComponent(k)}&d=${DEV}`, {cache:'no-store', signal: AbortSignal.timeout ? AbortSignal.timeout(8000) : undefined});
     return r.ok ? true : (r.status===403 ? false : r.status===409 ? 'busy' : null);
   }catch(e){ return null; }
 }
 // La mesa dejó de ser de este dispositivo (la barra la liberó o la tomó otro celular)
 function mesaLost(why){ clearMesa(); toast(t(why==='expulsado' ? 'mesaFreed' : 'mesaMoved'), 7000); }
-function setMesa(n,k){
-  state.mesa = n; state.mesaK = k; state.mode = 'mesa'; store.set('coctelazo-modo','mesa');
+// sinVerificar: el servidor no respondió; se puede pedir (el mensaje lo avisa) y se vuelve a comprobar cada minuto
+function setMesa(n,k,sinVerificar){
+  state.mesa = n; state.mesaK = k; state.sinVerificar = !!sinVerificar; state.mode = 'mesa'; store.set('coctelazo-modo','mesa');
   call.active = false;   // el llamado de la mesa anterior no se arrastra a la nueva (el servidor lo borra al cambiar)
   store.set('coctelazo-mesa', JSON.stringify({n,k,t:Date.now()}));
   renderMesa(); startCallPoll();
 }
 function clearMesa(){
-  state.mesa = null; state.mesaK = null; call.active = false; clearInterval(call.poll);
+  state.mesa = null; state.mesaK = null; state.sinVerificar = false; call.active = false; clearInterval(call.poll);
   store.set('coctelazo-mesa','null'); renderMesa();
 }
 // El QR de la mesa es un enlace …/?m=3&k=LLAVE. Devuelve {m,k} o null.
@@ -2093,7 +2227,7 @@ function renderMesa(){
   $('#mesaChipN').innerHTML = has ? `<span class="mw">${t('mesaLbl')} </span>${n}` : '';
   chip.setAttribute('aria-label', has ? `${t('mesaLbl')} ${n} · ${t('mesaChange')}` : t('mesaScan'));
   $('#dMesa').classList.toggle('ok', has);
-  $('#dMesaT').innerHTML = has ? t('mesaOk')(n) : t('mesaNo');
+  $('#dMesaT').innerHTML = has ? t('mesaOk')(n) + (state.sinVerificar ? ` ⚠️ ${t('sinVer')}` : '') : t('mesaNo');
   $('#dMesaBtn').textContent = has ? t('mesaChange') : '';
   $('#dMesaBtn').hidden = !has;
   const hm = $('#heroMesa'); hm.hidden = !has; hm.textContent = has ? t('heroMesa')(n) : '';
@@ -2107,7 +2241,7 @@ function orderTextMesa(){
   const lines = state.cart.map(l=>`• ${l.qty}× ${l.name[state.lang]}${l.variant?` (${l.variant[state.lang]})`:''} — ${money(l.price*l.qty)}`);
   const who = $('#fName').value.trim();
   const note = $('#fNote').value.trim();
-  return [`🪑 ${t('mesaW')} ${state.mesa}`, `${t('greet')}`, '', ...lines, '', `${t('total')}: ${money(cartTotal())}`, ...(note?[`${t('noteL')}: ${note}`]:[]), ...(who?[`${t('whoD')}: ${who}`]:[]), `(${t('noteApprox')})`].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n');
+  return [`🪑 ${t('mesaW')} ${state.mesa}${state.sinVerificar ? ` ⚠️ ${t('sinVer')}` : ''}`, `${t('greet')}`, '', ...lines, '', `${t('total')}: ${money(cartTotal())}`, ...(note?[`${t('noteL')}: ${note}`]:[]), ...(who?[`${t('whoD')}: ${who}`]:[]), `(${t('noteApprox')})`].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n');
 }
 const orderText = () => state.mode==='dom' ? orderTextDom() : orderTextMesa();
 
@@ -2293,13 +2427,13 @@ function closeScan(){
   if (!$('#drawer').classList.contains('show') && !$('#gate').classList.contains('show')) document.body.classList.remove('locked');
 }
 // Mesa confirmada por el servidor: la cámara se apaga, se muestra la confirmación un instante y recién ahí se cierra el escáner.
-function gotMesa(n,k){
+function gotMesa(n,k,sinVerificar){
   if (scan.busy) return;
   scan.busy = true;
   const back = scan.back;
-  stopScan(); setMesa(n,k);
+  stopScan(); setMesa(n,k,sinVerificar);
   try{ navigator.vibrate && navigator.vibrate(60); }catch(e){}
-  $('#scan').classList.add('done'); scanMsg(t('scanOk')(n));
+  $('#scan').classList.add('done'); scanMsg(sinVerificar ? t('mesaSinV')(n) : t('scanOk')(n));
   scan.closeT = setTimeout(()=>{
     closeScan(); closeGate();
     if (back==='drawer' || (back!=='gate' && state.cart.length)) openDrawer(); else toast(t('mesaSet')(n));
@@ -2324,6 +2458,7 @@ async function scanTick(){
         const ok = q ? await verifyMesa(q.m, q.k) : false;
         if (!scan.on) return;                       // lo cerraron mientras el servidor respondía
         if (ok===true){ gotMesa(q.m, q.k); return; }
+        if (ok===null && q && new URL(txt.trim()).host===location.host){ gotMesa(q.m, q.k, true); return; }
         scan.bad = txt; scan.badT = Date.now();
         scanMsg(ok==='busy' ? t('mesaBusy') : ok===null ? t('scanNet') : t('scanBad'), true);
       }
@@ -2349,27 +2484,38 @@ function closeGate(){
 /* =========================================================
    LLAMAR AL MESERO — el aviso lo ve la barra; sigue activo hasta que lo atienden y entonces se puede volver a llamar
    ========================================================= */
-const call = {active:false, busy:false, poll:0};
+const call = {active:false, busy:false, poll:0, last:0};
 function renderCallBtn(){
   const b = $('#callBtn'); if (!b) return;
-  b.hidden = !state.mesa;
+  b.hidden = !state.mesa || state.sinVerificar;   // llamar al mesero sí necesita el servidor
   b.classList.toggle('active', call.active);
   b.disabled = call.busy || call.active;
   $('#callL').textContent = call.active ? t('callWait') : t('callBtn');
 }
 async function callStatus(){
   if (!state.mesa) return;
+  call.last = Date.now();
+  if (state.sinVerificar){
+    const n = state.mesa, ok = await verifyMesa(n, state.mesaK);
+    if (state.mesa!==n) return;
+    if (ok===true){ state.sinVerificar = false; renderMesa(); }
+    else if (ok===false){ clearMesa(); toast(t('mesaBad')); }
+    else if (ok==='busy'){ clearMesa(); toast(t('mesaBusy'), 7000); }
+    return;
+  }
   try{
     const r = await fetch(`/api/llamar?m=${state.mesa}&k=${encodeURIComponent(state.mesaK)}&d=${DEV}`, {cache:'no-store'});
     if (r.status===403){ clearMesa(); toast(t('mesaBad')); return; }
     if (r.status===409){ const d = await r.json().catch(()=>({})); mesaLost(d.sesion); return; }
+    if (!r.ok) return;   // fallo del servidor: se conserva el estado que había
     const d = await r.json(); call.active = !!d.activo; renderCallBtn();
   }catch(e){}
 }
 function startCallPoll(){
   clearInterval(call.poll);
-  call.poll = setInterval(()=>{ if (!document.hidden) callStatus(); }, 6000);
-  callStatus();
+  // cada 6 s mientras hay un llamado esperando; en reposo cada 5 min (cada 1 min si falta verificar), para no agotar el cupo del servidor
+  call.poll = setInterval(()=>{ if (!document.hidden && (call.active || Date.now()-call.last >= (state.sinVerificar ? 59000 : 299000))) callStatus(); }, 6000);
+  if (state.sinVerificar) call.last = Date.now(); else callStatus();
 }
 async function doCall(){
   if (call.busy || call.active || !state.mesa) return;
@@ -2383,12 +2529,13 @@ async function doCall(){
   }catch(e){ toast(t('callErr')); }
   call.busy = false; renderCallBtn();
 }
-document.addEventListener('visibilitychange', ()=>{ if (!document.hidden){ callStatus(); admRefresh(); } });
+document.addEventListener('visibilitychange', ()=>{ if (!document.hidden){ if (call.active || Date.now()-call.last >= 59000) callStatus(); admRefresh(); } });
 
 /* =========================================================
    ACCESO BARRA — el usuario y la contraseña los valida el servidor; la página no los contiene
    ========================================================= */
-const adm = {token:null, exp:0, poll:0, calls:[], mesas:[], sure:null, known:null, ctx:null, off:0};
+const adm = {token:null, exp:0, poll:0, calls:[], mesas:[], sure:null, sel:null, known:null, ctx:null, online:null, loaded:false, ahora:0,
+             sound: store.get('coctelazo-adm-son')!=='0'};
 function admLoad(){
   try{ const o = JSON.parse(store.get('coctelazo-adm')||'null'); if (o && o.token && o.exp>Date.now()){ adm.token=o.token; adm.exp=o.exp; } }catch(e){}
 }
@@ -2397,7 +2544,7 @@ function admAudio(){   // el sonido solo se permite tras un toque del usuario
   try{ adm.ctx = adm.ctx || new (window.AudioContext||window.webkitAudioContext)(); if (adm.ctx.state==='suspended') adm.ctx.resume(); }catch(e){}
 }
 function admBeep(){
-  if (!$('#admSound').checked || !adm.ctx) return;
+  if (!adm.sound || !adm.ctx) return;
   try{
     [880,1175,880].forEach((f,i)=>{
       const c=adm.ctx, o=c.createOscillator(), g=c.createGain(), t0=c.currentTime+i*.2;
@@ -2409,6 +2556,8 @@ function admBeep(){
   try{ navigator.vibrate && navigator.vibrate([200,100,200]); }catch(e){}
 }
 function admShow(view){
+  $('#adm').classList.toggle('dash', view==='main');
+  if (view==='main'){ admSoundUI(); admRender(adm.ahora||Date.now()); }
   $('#admLogin').hidden = view!=='login'; $('#admMain').hidden = view!=='main';
 }
 function admOpen(){
@@ -2420,7 +2569,7 @@ function admClose(){
   if (!$('#drawer').classList.contains('show') && !$('#scan').classList.contains('show') && !$('#gate').classList.contains('show')) document.body.classList.remove('locked');
 }
 function admLogout(){
-  adm.token=null; adm.exp=0; adm.known=null; adm.calls=[]; adm.mesas=[]; adm.sure=null; clearInterval(adm.poll);
+  adm.token=null; adm.exp=0; adm.known=null; adm.calls=[]; adm.mesas=[]; adm.sure=null; adm.sel=null; adm.online=null; adm.loaded=false; clearInterval(adm.poll);
   store.set('coctelazo-adm','null'); $('#admFab').hidden=true; $('#admLink').classList.remove('on'); admClose();
 }
 function admStart(){
@@ -2430,25 +2579,53 @@ function admStart(){
   admRefresh();
 }
 const admAgo = ms => { const m = Math.max(0, Math.round(ms/60000)); return m<1 ? 'ahora mismo' : m===1 ? 'hace 1 min' : `hace ${m} min`; };
+// solo se repinta lo que cambió: así un toque no se pierde cuando llega la actualización
+function admPut(sel, html){ const el = $(sel); if (el._h!==html){ el._h = html; el.innerHTML = html; } }
+const admDur = ms => { const m = Math.max(0, Math.round(ms/60000)); return m<1 ? 'ahora' : m<60 ? `${m} min` : `${Math.floor(m/60)} h ${m%60} min`; };
+function admSoundUI(){
+  $('#admSnd').setAttribute('aria-pressed', String(adm.sound));
+  $('#admSndT').textContent = !adm.sound ? 'Sonido apagado' : adm.ctx ? 'Sonido activado' : 'Activar sonido';
+}
 function admRender(ahora){
+  const call = new Map(adm.calls.map(c=>[c.mesa,c])), ses = new Map(adm.mesas.map(c=>[c.mesa,c]));
+  const usadas = new Set([...call.keys(), ...ses.keys()]);
+  const total = Math.max(TOTAL_MESAS, ...usadas);
   const n = adm.calls.length;
   $('#admCount').textContent = n ? `(${n})` : '';
   const fab = $('#admFab'); $('#admFabN').textContent = n; fab.classList.toggle('on', n>0);
-  $('#admList').innerHTML = n ? adm.calls.map(c=>`<div class="adm-row"><div><b>${t('mesaLbl')} ${c.mesa}</b><small>${admAgo(ahora-c.desde)}${c.veces>1?` · llamó ${c.veces} veces`:''}</small></div><button class="btn primary" type="button" data-act="atender" data-m="${c.mesa}">Atendido</button></div>`).join('')
-    : '<div class="adm-empty">Sin llamados por ahora</div>';
-  // mesas con un dispositivo asignado: «Liberar» lo tumba (pide confirmar con un segundo toque)
-  const nm2 = adm.mesas.length;
-  $('#admMCount').textContent = nm2 ? `(${nm2})` : '';
-  $('#admMesas').innerHTML = nm2 ? adm.mesas.map(c=>{
-    const sure = adm.sure===c.mesa;
-    return `<div class="adm-row"><div><b>${t('mesaLbl')} ${c.mesa}</b><small>Entró ${admAgo(ahora-c.desde)} · señal ${admAgo(ahora-c.visto)}</small></div><button class="btn ${sure?'warn':'ghost'}" type="button" data-act="liberar" data-m="${c.mesa}">${sure?'¿Seguro?':'Liberar'}</button></div>`;
-  }).join('') : '<div class="adm-empty">Ninguna mesa tiene dispositivo ahora</div>';
+  $('#admStCall').textContent = adm.loaded ? n : '–';
+  $('#admStBusy').textContent = adm.loaded ? usadas.size : '–';
+  $('#admStFree').textContent = adm.loaded ? total-usadas.size : '–';
+  $('#admStat').classList.toggle('calling', n>0);
+  $('#admNet').className = 'adm-net' + (adm.online===false ? ' off' : adm.online ? ' on' : '');
+  $('#admNetT').textContent = adm.online===false ? 'Sin conexión' : adm.online ? 'En línea' : 'Conectando…';
+  $('#admClock').textContent = new Date().toLocaleTimeString('es-CO', {hour:'numeric', minute:'2-digit'});
+  $('#admOff').hidden = adm.online!==false;
+  // cola de llamados: el que más lleva esperando va primero (así la entrega el servidor)
+  admPut('#admList', n ? adm.calls.map(c=>`<article class="adm-call${ahora-c.desde>=5*60000?' late':''}"><span class="adm-num">${c.mesa}</span><div class="adm-call-t"><b>${t('mesaLbl')} ${c.mesa}</b><small>${admAgo(ahora-c.desde).replace(/^h/,'H').replace(/^a/,'A')}</small>${c.veces>1?`<em>Llamó ${c.veces} veces</em>`:''}</div><button class="adm-ok" type="button" data-act="atender" data-m="${c.mesa}">✓ Atendido</button></article>`).join('')
+    : '<div class="adm-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 3 3 5-6"/></svg><b>Todo atendido</b><span>Cuando una mesa llame, aparecerá aquí.</span></div>');
+  // mapa de mesas
+  let tiles = '';
+  for (let m=1; m<=total; m++){
+    const c = call.get(m), s = ses.get(m), st = c ? 'call' : s ? 'busy' : 'free';
+    const sub = c ? `<i>Llamando</i> ${admDur(ahora-c.desde)}` : s ? `<i>Ocupada</i> ${admDur(ahora-s.desde)}` : '<i>Libre</i>';
+    tiles += `<button type="button" class="adm-tile ${st}${adm.sel===m?' sel':''}" data-m="${m}" aria-pressed="${adm.sel===m}"><b>${m}</b><small>${sub}</small></button>`;
+  }
+  admPut('#admMesas', tiles);
+  // detalle de la mesa elegida
+  const m = adm.sel; $('#admDetail').hidden = !m;
+  if (m){
+    const c = call.get(m), s = ses.get(m), sure = adm.sure===m;
+    admPut('#admDetail', `<div class="adm-d-t"><b>${t('mesaLbl')} ${m}</b>${c?`<small>Llamó al mesero ${admAgo(ahora-c.desde)}</small>`:''}<small>${s?`Un celular la está usando · entró ${admAgo(ahora-s.desde)} · última señal ${admAgo(ahora-s.visto)}`:'Libre: ningún celular la está usando'}</small></div><div class="adm-d-a">${c?`<button class="adm-ok" type="button" data-act="atender" data-m="${m}">✓ Atendido</button>`:''}${s?`<button class="adm-rel${sure?' sure':''}" type="button" data-act="liberar" data-m="${m}">${sure?'Toca otra vez para liberar':'Liberar mesa'}</button>`:''}<button class="adm-x" type="button" data-act="cerrar" aria-label="Cerrar detalle">×</button></div>`);
+  }
 }
 async function admLiberar(m){
   adm.sure = null;
   try{
     const r = await fetch('/api/liberar', {method:'POST', headers:{...admH(),'Content-Type':'application/json'}, body:JSON.stringify({mesa:+m})});
     if (r.status===401){ admLogout(); return; }
+    if (!r.ok) throw new Error(r.status);
+    adm.sel = null;
     toast(`${t('mesaLbl')} ${m} liberada`);
   }catch(e){ toast('No se pudo liberar. Intenta de nuevo.'); }
   admRefresh();
@@ -2456,8 +2633,9 @@ async function admLiberar(m){
 async function admRefresh(){
   if (!adm.token) return;
   try{
-    const r = await fetch('/api/llamados', {headers:admH(), cache:'no-store'});
+    const r = await fetch('/api/llamados', {headers:admH(), cache:'no-store', signal: AbortSignal.timeout ? AbortSignal.timeout(8000) : undefined});
     if (r.status===401){ admLogout(); toast('La sesión de la barra venció. Vuelve a entrar.'); return; }
+    if (!r.ok) throw new Error(r.status);   // fallo del servidor: se avisa y no se borra lo que ya había
     const d = await r.json();
     adm.calls = d.llamados || [];
     adm.mesas = d.mesas || []; adm.ahora = d.ahora;
@@ -2468,13 +2646,15 @@ async function admRefresh(){
       toast(`🔔 ${nuevos} llama al mesero`);
     }
     adm.known = ids;
+    adm.online = true; adm.loaded = true;
     admRender(d.ahora);
-  }catch(e){}
+  }catch(e){ if (!adm.token) return; adm.online = false; admRender(adm.ahora||Date.now()); }
 }
 async function admAtender(m){
   try{
     const r = await fetch('/api/atender', {method:'POST', headers:{...admH(),'Content-Type':'application/json'}, body:JSON.stringify({mesa:+m})});
     if (r.status===401){ admLogout(); return; }
+    if (!r.ok) throw new Error(r.status);
   }catch(e){ toast('No se pudo marcar. Intenta de nuevo.'); return; }
   admRefresh();
 }
@@ -2731,12 +2911,25 @@ $('#admClose').addEventListener('click',admClose);
 $('#adm').addEventListener('click',e=>{ if(e.target.id==='adm') admClose(); });
 $('#admForm').addEventListener('submit',admSubmit);
 $('#admOut').addEventListener('click',admLogout);
-$('#admList').addEventListener('click',e=>{ const b=e.target.closest('[data-act=atender]'); if (b) admAtender(b.dataset.m); });
-$('#admMesas').addEventListener('click',e=>{
-  const b = e.target.closest('[data-act=liberar]'); if (!b) return;
-  const m = +b.dataset.m;
+$('#admBack').addEventListener('click',admClose);
+$('#admVer').addEventListener('change',e=>{ $('#admPass').type = e.target.checked ? 'text' : 'password'; });
+// cualquier toque en el panel habilita el sonido (el navegador lo exige después de recargar)
+$('#adm').addEventListener('click',()=>{ admAudio(); admSoundUI(); });
+$('#admSnd').addEventListener('click',()=>{
+  adm.sound = adm.ctx ? !adm.sound : true; store.set('coctelazo-adm-son', adm.sound ? '1' : '0');
+  admAudio(); admBeep(); admSoundUI();   // al encenderlo suena, para comprobar el volumen
+});
+function admSure(m){
   if (adm.sure !== m){ adm.sure = m; admRender(adm.ahora||Date.now()); setTimeout(()=>{ if (adm.sure===m){ adm.sure=null; admRender(adm.ahora||Date.now()); } }, 4000); return; }
   admLiberar(m);
+}
+$('#admMain').addEventListener('click',e=>{
+  const tile = e.target.closest('.adm-tile');
+  if (tile){ adm.sel = adm.sel===+tile.dataset.m ? null : +tile.dataset.m; adm.sure = null; admRender(adm.ahora||Date.now()); return; }
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  if (b.dataset.act==='atender') admAtender(b.dataset.m);
+  else if (b.dataset.act==='liberar') admSure(+b.dataset.m);
+  else if (b.dataset.act==='cerrar'){ adm.sel = null; adm.sure = null; admRender(adm.ahora||Date.now()); }
 });
 
 /* volver arriba */
@@ -2819,7 +3012,7 @@ if (!SS.get('coctelazo-gate')) openGate(); else showPromo();
   if (ok===true){ setMesa(cand.m, cand.k); if (viaQr) toast(t('mesaSet')(cand.m)); }
   else if (ok===false){ clearMesa(); toast(t('mesaBad')); }
   else if (ok==='busy'){ clearMesa(); toast(t('mesaBusy'), 7000); }
-  else if (viaQr) toast(t('scanNet'));
+  else { setMesa(cand.m, cand.k, true); toast(t('mesaSinV')(cand.m), 7000); }   // el servidor no respondió
 })();
 })();
 </script>

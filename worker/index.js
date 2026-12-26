@@ -15,7 +15,7 @@
 //   ADMIN_PASS      contraseña de la barra
 //   SESSION_SECRET  texto largo al azar (firma las sesiones de la barra)
 //   QR_SECRET       texto largo al azar (firma los QR de las mesas)
-// NO hay valores de respaldo en el código: si falta alguno, las mesas se rechazan (403) y el inicio de sesión responde 503.
+// NO hay valores de respaldo en el código: si falta QR_SECRET las mesas responden 503 (se pide «sin verificar»); si falta otro, el inicio de sesión responde 503.
 // Para probar en local: copia .dev.vars.example como .dev.vars (nunca se sube a GitHub).
 const conf = env => ({ ADMIN_USER: env.ADMIN_USER, ADMIN_PASS: env.ADMIN_PASS, SESSION_SECRET: env.SESSION_SECRET, QR_SECRET: env.QR_SECRET });
 const configurado = cfg => !!(cfg.ADMIN_USER && cfg.ADMIN_PASS && cfg.SESSION_SECRET && cfg.QR_SECRET);
@@ -26,6 +26,7 @@ const SESSION_MS = 12 * 60 * 60 * 1000;      // la sesión de la barra dura 12 h
 const CALL_MS = 3 * 60 * 60 * 1000;          // un llamado olvidado se limpia solo a las 3 h
 const LOGIN_MAX_FAILS = 5, LOGIN_WINDOW_MS = 10 * 60 * 1000;
 const SESION_MS = 30 * 60 * 1000;            // el dispositivo de una mesa sigue siendo el dueño mientras dé señales (cada ~6 s con la página abierta)
+const GUARDAR_VISTO_MS = 60 * 1000;          // cada cuánto se actualiza en disco la señal de vida
 const EXPULSADO_MS = 12 * 60 * 60 * 1000;    // un dispositivo liberado por la barra queda bloqueado para esa mesa hasta que escanee otra vez
 const DEV_RE = /^[A-Za-z0-9_-]{8,64}$/;
 const devOk = d => typeof d === 'string' && DEV_RE.test(d);
@@ -82,6 +83,9 @@ export default {
     const barra = env.BARRA.get(env.BARRA.idFromName('provenza'));
     const cfg = conf(env);
     const to = (route, data) => barra.fetch(new Request('http://barra' + route, { method: 'POST', body: JSON.stringify(data || {}) }));
+
+    // Si se borró QR_SECRET es una falla del servidor, no un QR falso: se responde 503 y la página deja pedir «sin verificar»
+    if ((path === '/api/mesa' || path === '/api/llamar') && !cfg.QR_SECRET) return json({ ok: false, error: 'El servidor no está configurado' }, 503);
 
     try {
       // La mesa del QR es válida y este dispositivo pasa a ser su dueño (la página lo consulta al escanear)
@@ -194,15 +198,19 @@ export class Barra {
     if (cur && cur.d !== d) return 'otro';
     // Un dispositivo ocupa una sola mesa: al escanear otra deja libre la anterior, con su llamado (que ya no es de nadie) y sin poder
     // volver a tomarla por señales automáticas (solo escaneando su QR otra vez).
+    let soltoOtra = false;
     if (explicito) {
       const anteriores = Object.keys(ses).filter(m => m !== String(mesa) && ses[m].d === d);
       if (anteriores.length) {
+        soltoOtra = true;
         const todos = await this.llamados();
         for (const m of anteriores) { delete ses[m]; delete todos[m]; exp[m + ':' + d] = ahora; }
         await this.state.storage.put('llamados', todos);
         await this.state.storage.put('expulsados', exp);
       }
     }
+    // La señal de vida solo se guarda si ya pasó un rato: cada escritura cuenta en el cupo diario de Cloudflare.
+    if (cur && !soltoOtra && ahora - cur.visto < GUARDAR_VISTO_MS) return 'ok';
     ses[mesa] = { d, desde: cur ? cur.desde : ahora, visto: ahora };
     await this.state.storage.put('sesiones', ses);
     return 'ok';

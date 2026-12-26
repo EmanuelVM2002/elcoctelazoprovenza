@@ -24,11 +24,13 @@ test('la mesa solo es válida con la llave de su QR', async () => {
   assert.equal((await call(env, 'GET', `/api/mesa?m=0&k=${await mesaToken(env.QR_SECRET, 0)}`)).status, 403, 'mesa fuera de rango');
 });
 
-test('sin secretos configurados todo se rechaza: no hay valores de respaldo en el código', async () => {
+test('sin secretos configurados nada se valida: no hay valores de respaldo en el código', async () => {
   const env = makeEnv({ QR_SECRET: undefined, ADMIN_USER: undefined, ADMIN_PASS: undefined, SESSION_SECRET: undefined });
   // ni una llave inventada ni una calculada con otro secreto entra
-  assert.equal((await call(env, 'GET', '/api/mesa?m=1&k=3gaSZmjwJEAqQbbg')).status, 403);
-  assert.equal((await call(env, 'GET', '/api/mesa?m=1&k=' + await mesaToken('otro-secreto', 1))).status, 403);
+  // 503 = «el servidor no puede comprobar»: la página deja pedir marcando «sin verificar»
+  assert.equal((await call(env, 'GET', '/api/mesa?m=1&k=3gaSZmjwJEAqQbbg')).status, 503);
+  assert.equal((await call(env, 'GET', '/api/mesa?m=1&k=' + await mesaToken('otro-secreto', 1))).status, 503);
+  assert.equal((await call(env, 'POST', '/api/llamar', { m: 1, k: '3gaSZmjwJEAqQbbg' })).status, 503);
   // el inicio de sesión responde «sin configurar», también con las claves que antes estaban en el repositorio
   assert.equal((await call(env, 'POST', '/api/login', { usuario: 'BarraProvenza', clave: 'Provenza2026*' })).status, 503);
   assert.equal((await call(env, 'POST', '/api/login', { usuario: 'undefined', clave: 'undefined' })).status, 503);
@@ -249,4 +251,33 @@ test('si el dueño deja de dar señales, la mesa se libera sola', async () => {
 
 test('rutas desconocidas dan 404', async () => {
   assert.equal((await call(makeEnv(), 'GET', '/api/nada')).status, 404);
+});
+
+// NO CAMBIAR estos dos: los QR de las mesas ya están impresos y dependen de esta fórmula y de este rango.
+// Si alguna de estas pruebas falla, el cambio que la rompió dejaría los QR sin funcionar.
+test('QR impresos: la llave de cada mesa se sigue calculando igual', async () => {
+  assert.equal(await mesaToken('secreto-de-referencia', 7), 'hr_LWLAHwdNnVrNv');
+});
+test('QR impresos: las mesas 1 a 40 siguen siendo válidas', async () => {
+  const env = makeEnv();
+  for (let n = 1; n <= 40; n++)
+    assert.equal((await call(env, 'GET', `/api/mesa?m=${n}&k=${await mesaToken(env.QR_SECRET, n)}&d=celular-mesa-${n}`)).status, 200, 'mesa ' + n);
+});
+
+test('la señal de vida se guarda como mucho una vez por minuto (cupo diario de Cloudflare)', async () => {
+  const env = makeEnv();
+  const k4 = await mesaToken(env.QR_SECRET, 4);
+  const { token } = await login(env);
+  const visto = async () => (await (await call(env, 'GET', '/api/llamados', null, { Authorization: 'Bearer ' + token })).json()).mesas[0].visto;
+  const real = Date.now, t0 = real();
+  try {
+    Date.now = () => t0;
+    await call(env, 'GET', `/api/mesa?m=4&k=${k4}`);
+    Date.now = () => t0 + 30 * 1000;
+    await call(env, 'GET', `/api/llamar?m=4&k=${k4}`);
+    assert.equal(await visto(), t0, 'a los 30 s no se reescribe');
+    Date.now = () => t0 + 61 * 1000;
+    await call(env, 'GET', `/api/llamar?m=4&k=${k4}`);
+    assert.equal(await visto(), t0 + 61 * 1000, 'pasado el minuto sí');
+  } finally { Date.now = real; }
 });

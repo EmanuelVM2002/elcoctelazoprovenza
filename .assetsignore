@@ -10,3 +10,10 @@ node_modules
 qr-mesas
 package.json
 DESPLIEGUE.md
+
+# historial de git, copias y claves: nunca se publican
+.git
+.claude
+.env
+*.zip
+qr-mesas*
